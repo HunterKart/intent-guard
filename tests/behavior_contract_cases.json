@@ -1,0 +1,163 @@
+{
+  "first_pass_scenarios": [
+    {
+      "name": "clean_first_pass_no_candidates",
+      "candidates": [],
+      "expected": {
+        "findings": [],
+        "plausible_risks": [],
+        "suppressed": [],
+        "no_material_issues": true,
+        "next_step": "stop",
+        "ask_decision": false
+      }
+    },
+    {
+      "name": "all_candidates_suppressed_clean_stop",
+      "candidates": [
+        {
+          "id": "handled-rule",
+          "evidence": true,
+          "material": true,
+          "stage_fit": true,
+          "root_cause": true,
+          "practical_value": true,
+          "already_handled": true
+        },
+        {
+          "id": "future-preference",
+          "evidence": false,
+          "material": false,
+          "stage_fit": false,
+          "speculative": true,
+          "blocks_confidence": false
+        }
+      ],
+      "expected": {
+        "findings": [],
+        "plausible_risks": [],
+        "suppressed": [
+          "handled-rule",
+          "future-preference"
+        ],
+        "no_material_issues": true,
+        "next_step": "stop",
+        "ask_decision": false
+      }
+    },
+    {
+      "name": "already_handled_not_reraised",
+      "candidates": [
+        {
+          "id": "existing-decision",
+          "evidence": true,
+          "material": true,
+          "stage_fit": true,
+          "root_cause": true,
+          "practical_value": true,
+          "already_handled": true
+        }
+      ],
+      "expected": {
+        "findings": [],
+        "plausible_risks": [],
+        "suppressed": [
+          "existing-decision"
+        ],
+        "no_material_issues": true,
+        "next_step": "stop",
+        "ask_decision": false
+      }
+    },
+    {
+      "name": "speculative_concern_not_promoted",
+      "candidates": [
+        {
+          "id": "future-scaling-fear",
+          "evidence": false,
+          "material": true,
+          "stage_fit": true,
+          "speculative": true,
+          "blocks_confidence": false
+        }
+      ],
+      "expected": {
+        "findings": [],
+        "plausible_risks": [],
+        "suppressed": [
+          "future-scaling-fear"
+        ],
+        "no_material_issues": true,
+        "next_step": "stop",
+        "ask_decision": false
+      }
+    },
+    {
+      "name": "plausible_risk_stays_open_question",
+      "candidates": [
+        {
+          "id": "dependency-behavior-unknown",
+          "evidence": false,
+          "material": true,
+          "stage_fit": true,
+          "root_cause": true,
+          "practical_value": true,
+          "blocks_confidence": true
+        }
+      ],
+      "expected": {
+        "findings": [],
+        "plausible_risks": [
+          "dependency-behavior-unknown"
+        ],
+        "suppressed": [],
+        "no_material_issues": false,
+        "next_step": "open_question",
+        "ask_decision": false
+      }
+    },
+    {
+      "name": "adversarial_mix_keeps_one_root_cause_finding",
+      "candidates": [
+        {
+          "id": "update-semantics-undefined",
+          "evidence": true,
+          "material": true,
+          "stage_fit": true,
+          "root_cause": true,
+          "practical_value": true
+        },
+        {
+          "id": "duplicate-symptom-task-drift",
+          "evidence": true,
+          "material": true,
+          "stage_fit": true,
+          "root_cause": false,
+          "practical_value": true,
+          "duplicate": true
+        },
+        {
+          "id": "style-preference",
+          "evidence": false,
+          "material": false,
+          "stage_fit": true,
+          "speculative": true,
+          "blocks_confidence": false
+        }
+      ],
+      "expected": {
+        "findings": [
+          "update-semantics-undefined"
+        ],
+        "plausible_risks": [],
+        "suppressed": [
+          "duplicate-symptom-task-drift",
+          "style-preference"
+        ],
+        "no_material_issues": false,
+        "next_step": "decision_needed",
+        "ask_decision": true
+      }
+    }
+  ]
+}

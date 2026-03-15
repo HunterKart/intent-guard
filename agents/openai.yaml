@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Guard"
+  short_description: "Investigate gaps, resolve them, rerun safely"
+  default_prompt: "Use $intent-guard to investigate this task, find the highest-signal gaps, walk me through the best resolution options, and keep reruns focused instead of restarting from scratch."
